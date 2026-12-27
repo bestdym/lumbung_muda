@@ -13,9 +13,9 @@ Route::view('/', 'beranda')->name('beranda');
 Route::middleware('guest')->group(function () {
     Route::get('/daftar', [DaftarController::class, 'pilih'])->name('daftar');
     Route::get('/daftar/{peran}', [DaftarController::class, 'formulir'])
-        ->whereIn('peran', ['petani', 'pembeli'])->name('daftar.formulir');
+        ->whereIn('peran', ['petani', 'pembeli'])->middleware('pendaftaran.dibuka')->name('daftar.formulir');
     Route::post('/daftar/{peran}', [DaftarController::class, 'simpan'])
-        ->whereIn('peran', ['petani', 'pembeli'])->middleware('throttle:10,1')->name('daftar.simpan');
+        ->whereIn('peran', ['petani', 'pembeli'])->middleware(['pendaftaran.dibuka', 'throttle:10,1'])->name('daftar.simpan');
 
     Route::get('/masuk', [MasukController::class, 'formulir'])->name('masuk');
     Route::post('/masuk', [MasukController::class, 'simpan'])->middleware('throttle:30,1')->name('masuk.simpan');

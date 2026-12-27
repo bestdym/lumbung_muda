@@ -17,7 +17,6 @@
                     @break
                 @default
                     <h2 class="text-xl">Akun sudah disetujui</h2>
-                    <p class="text-redup">Fitur jual produk sedang disiapkan. Begitu siap, tombolnya muncul di halaman ini.</p>
             @endswitch
         </section>
 

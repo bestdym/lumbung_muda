@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\KeluarkanAkunNonaktif;
+use App\Http\Middleware\PastikanPendaftaranDibuka;
 use App\Http\Middleware\PastikanPeran;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -16,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'peran' => PastikanPeran::class,
+            'pendaftaran.dibuka' => PastikanPendaftaranDibuka::class,
             'bukan.nonaktif' => KeluarkanAkunNonaktif::class,
         ]);
 

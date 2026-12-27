@@ -1,14 +1,16 @@
 <x-layout penuh>
     <section class="relative overflow-hidden bg-daun-900 text-white">
         <div class="relative z-1 mx-auto max-w-5xl px-4 pt-12 pb-44 sm:pt-20 sm:pb-64">
-            <h1 class="max-w-2xl text-4xl font-extrabold sm:text-6xl">Hasil tani dan ternak desa, langsung dari pemiliknya.</h1>
-            <p class="mt-5 max-w-xl text-lg text-white/85">Petani dan peternak menjual sendiri hasilnya. Pembeli tahu barangnya datang dari siapa.</p>
+            <h1 class="max-w-2xl text-4xl font-extrabold sm:text-6xl">Untuk petani dan peternak desa.</h1>
+            <p class="mt-5 max-w-xl text-lg text-white/85">Daftar dengan nomor HP, pilih desa Anda, lalu admin desa mengecek akunnya.</p>
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
                 @auth
                     <a href="{{ route(auth()->user()->peran->beranda()) }}" class="tombol tombol-padi">Buka halaman saya</a>
                 @else
-                    <a href="{{ route('daftar.formulir', 'petani') }}" class="tombol tombol-padi">Daftar sebagai petani</a>
-                    <a href="{{ route('daftar.formulir', 'pembeli') }}" class="tombol border border-white/60 hover:bg-white/10">Daftar sebagai pembeli</a>
+                    <a href="{{ route('daftar.formulir', 'petani') }}" class="tombol tombol-padi">Daftar sebagai petani atau peternak</a>
+                    @if (config('lumbung.pendaftaran_pembeli'))
+                        <a href="{{ route('daftar.formulir', 'pembeli') }}" class="tombol border border-white/60 hover:bg-white/10">Daftar sebagai pembeli</a>
+                    @endif
                 @endauth
             </div>
         </div>
@@ -27,14 +29,32 @@
         </svg>
     </section>
 
-    <section class="mx-auto grid max-w-5xl gap-10 px-4 py-14 sm:grid-cols-2">
-        <div>
-            <h2 class="text-2xl">Untuk petani dan peternak</h2>
-            <p class="mt-3 text-redup">Daftar dengan nomor HP, pilih desa, lalu tunggu admin desa mengecek akun. Pengecekan ini menjaga supaya penjualnya benar-benar warga desa.</p>
+    <section class="mx-auto max-w-5xl px-4 py-14">
+        <h2 class="text-2xl">Dibuat untuk warga desa yang bertani dan beternak</h2>
+        <div class="mt-6 grid gap-8 sm:grid-cols-3">
+            <div>
+                <h3 class="text-xl">Cukup nomor HP</h3>
+                <p class="mt-2 text-redup">Tidak perlu email. Masuk dengan nomor HP dan kata sandi.</p>
+            </div>
+            <div>
+                <h3 class="text-xl">Tani dan ternak jadi satu</h3>
+                <p class="mt-2 text-redup">Punya sawah sekaligus kandang? Cukup satu akun untuk keduanya.</p>
+            </div>
+            <div>
+                <h3 class="text-xl">Dibantu admin desa</h3>
+                <p class="mt-2 text-redup">Setiap akun petani dicek dulu. Kalau lupa kata sandi, admin bisa membuatkan yang baru.</p>
+            </div>
         </div>
-        <div>
-            <h2 class="text-2xl">Untuk pembeli</h2>
-            <p class="mt-3 text-redup">Warung, katering, restoran, atau rumah tangga bisa mendaftar dan akunnya langsung aktif.</p>
+    </section>
+
+    <section class="border-t border-garis bg-white">
+        <div class="mx-auto max-w-5xl px-4 py-14">
+            <h2 class="text-2xl">Cara bergabung</h2>
+            <ol class="mt-6 grid list-inside list-decimal gap-6 marker:font-bold marker:text-daun-700 sm:grid-cols-3">
+                <li>Isi nama, nomor HP, dan desa Anda.</li>
+                <li>Tulis usaha dan hasil utamanya, misalnya cabai, padi, atau kambing.</li>
+                <li>Tunggu admin desa mengecek. Kalau ada yang perlu diperbaiki, alasannya terlihat di akun Anda.</li>
+            </ol>
         </div>
     </section>
 </x-layout>

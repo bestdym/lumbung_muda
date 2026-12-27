@@ -26,9 +26,37 @@ class DaftarDanMasukTest extends TestCase
         ];
     }
 
+    private function isianPembeli(): array
+    {
+        return [
+            'name' => 'Bu Warung', 'no_hp' => '+62 812 3456 7890',
+            'password' => 'rahasia123', 'password_confirmation' => 'rahasia123',
+            'jenis' => 'warung', 'nama_usaha' => '', 'alamat' => 'Jl. Pasar 1',
+        ];
+    }
+
+    public function test_halaman_depan_untuk_petani_dan_tidak_menawarkan_jual_beli(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('Untuk petani dan peternak desa.')
+            ->assertDontSeeText('jual')
+            ->assertDontSeeText('pembeli');
+    }
+
+    public function test_halaman_masuk_menyebut_perangkat(): void
+    {
+        $this->get('/masuk')->assertSee('Tetap masuk di perangkat ini')->assertDontSee('Tetap masuk di HP ini');
+    }
+
+    public function test_ringkasan_petani_aktif_tidak_menjanjikan_fitur_jual(): void
+    {
+        $this->actingAs(User::factory()->petani()->create())->get('/petani')
+            ->assertOk()->assertSee('Akun sudah disetujui')->assertDontSee('jual produk');
+    }
+
     public function test_halaman_umum_terbuka(): void
     {
-        foreach (['/', '/daftar', '/daftar/petani', '/daftar/pembeli', '/masuk'] as $alamat) {
+        foreach (['/', '/daftar/petani', '/masuk'] as $alamat) {
             $this->get($alamat)->assertOk();
         }
     }
@@ -46,13 +74,46 @@ class DaftarDanMasukTest extends TestCase
         $this->get('/petani')->assertOk()->assertSee('Akun sedang dicek admin desa');
     }
 
-    public function test_pembeli_mendaftar_dan_langsung_aktif(): void
+    public function test_pendaftaran_pembeli_ditutup(): void
     {
-        $this->post('/daftar/pembeli', [
-            'name' => 'Bu Warung', 'no_hp' => '+62 812 3456 7890',
-            'password' => 'rahasia123', 'password_confirmation' => 'rahasia123',
-            'jenis' => 'warung', 'nama_usaha' => '', 'alamat' => 'Jl. Pasar 1',
-        ])->assertRedirect('/pembeli');
+        config(['lumbung.pendaftaran_pembeli' => false]);
+
+        $this->get('/daftar')->assertRedirect('/daftar/petani');
+        $this->get('/daftar/pembeli')->assertNotFound();
+        $this->post('/daftar/pembeli', $this->isianPembeli())->assertNotFound();
+        $this->assertSame(0, User::count());
+        $this->assertGuest();
+
+        foreach (['/', '/daftar/petani', '/masuk'] as $alamat) {
+            $this->get($alamat)->assertOk()->assertDontSee('/daftar/pembeli');
+        }
+    }
+
+    public function test_pembeli_lama_tetap_bisa_masuk_saat_pendaftaran_ditutup(): void
+    {
+        config(['lumbung.pendaftaran_pembeli' => false]);
+        $user = User::factory()->create();
+
+        $this->post('/masuk', ['no_hp' => $user->no_hp, 'password' => 'password'])->assertRedirect('/pembeli');
+        $this->get('/pembeli')->assertOk();
+        $this->get('/profil')->assertOk();
+    }
+
+    public function test_pendaftaran_pembeli_dibuka(): void
+    {
+        config(['lumbung.pendaftaran_pembeli' => true]);
+
+        $this->get('/daftar')->assertOk()->assertSee('/daftar/petani')->assertSee('/daftar/pembeli');
+        $this->get('/daftar/pembeli')->assertOk();
+        $this->get('/')->assertSee('/daftar/pembeli');
+        $this->get('/daftar/petani')->assertSee('/daftar/pembeli');
+    }
+
+    public function test_pembeli_mendaftar_dan_langsung_aktif_saat_dibuka(): void
+    {
+        config(['lumbung.pendaftaran_pembeli' => true]);
+
+        $this->post('/daftar/pembeli', $this->isianPembeli())->assertRedirect('/pembeli');
 
         $this->assertSame(StatusAkun::Aktif, User::sole()->status);
         $this->get('/pembeli')->assertOk();

@@ -13,8 +13,12 @@ use Illuminate\View\View;
 
 class DaftarController extends Controller
 {
-    public function pilih(): View
+    public function pilih(): View|RedirectResponse
     {
+        if (! config('lumbung.pendaftaran_pembeli')) {
+            return redirect()->route('daftar.formulir', Peran::Petani->value);
+        }
+
         return view('akun.pilih-peran');
     }
 

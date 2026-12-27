@@ -6,7 +6,7 @@
             <x-isian nama="no_hp" label="Nomor HP" tipe="tel" inputmode="tel" autocomplete="username" required />
             <x-isian nama="password" label="Kata sandi" tipe="password" autocomplete="current-password" required />
             <label class="flex min-h-12 items-center gap-3">
-                <input type="checkbox" name="ingat" value="1" class="size-6 accent-daun-700"> Tetap masuk di HP ini
+                <input type="checkbox" name="ingat" value="1" class="size-6 accent-daun-700"> Tetap masuk di perangkat ini
             </label>
             <button class="tombol tombol-utama w-full">Masuk</button>
         </form>

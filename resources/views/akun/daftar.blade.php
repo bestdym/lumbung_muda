@@ -2,7 +2,9 @@
 <x-layout :judul="$petani ? 'Daftar petani' : 'Daftar pembeli'">
     <div class="mx-auto max-w-lg">
         <h1 class="text-3xl">{{ $petani ? 'Daftar sebagai petani atau peternak' : 'Daftar sebagai pembeli' }}</h1>
-        <p class="mt-2"><a href="{{ route('daftar.formulir', $petani ? 'pembeli' : 'petani') }}" class="tautan">{{ $petani ? 'Saya pembeli' : 'Saya petani atau peternak' }}</a></p>
+        @if (config('lumbung.pendaftaran_pembeli'))
+            <p class="mt-2"><a href="{{ route('daftar.formulir', $petani ? 'pembeli' : 'petani') }}" class="tautan">{{ $petani ? 'Saya pembeli' : 'Saya petani atau peternak' }}</a></p>
+        @endif
 
         @if ($petani && $daftarDesa->isEmpty())
             <p class="kartu mt-6">Belum ada desa yang dibuka. Pendaftaran petani bisa dilakukan setelah admin menambahkan desa Anda.</p>
