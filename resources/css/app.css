@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../app/Enums/*.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --color-daun-50: #eef6f0;
+    --color-daun-100: #d5eadb;
+    --color-daun-600: #26734d;
+    --color-daun-700: #1d5a3c;
+    --color-daun-900: #0f3524;
+    --color-padi-100: #fdeebf;
+    --color-padi-400: #f4b92f;
+    --color-padi-900: #5a3d00;
+    --color-bata-50: #fdeeea;
+    --color-bata-600: #b0361d;
+    --color-bata-800: #7e2412;
+    --color-tinta: #17211c;
+    --color-redup: #52605a;
+    --color-garis: #cfd9d3;
+    --color-latar: #f5f8f6;
+}
+
+@layer base {
+    body {
+        @apply bg-latar text-tinta text-base leading-relaxed;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply font-bold leading-tight text-balance;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-padi-400);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .tombol {
+        @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-lg px-5 py-2 text-center font-semibold transition-colors;
+    }
+
+    .tombol-utama {
+        @apply bg-daun-700 text-white hover:bg-daun-900;
+    }
+
+    .tombol-padi {
+        @apply bg-padi-400 text-daun-900 hover:bg-padi-100;
+    }
+
+    .tombol-garis {
+        @apply border border-daun-700 bg-white text-daun-700 hover:bg-daun-50;
+    }
+
+    .tombol-bahaya {
+        @apply border border-bata-600 bg-white text-bata-600 hover:bg-bata-50;
+    }
+
+    .isian {
+        @apply block min-h-12 w-full rounded-lg border border-[#7f8f87] bg-white px-4 py-2 text-base;
+    }
+
+    .isian[aria-invalid='true'] {
+        @apply border-bata-600;
+    }
+
+    .kartu {
+        @apply rounded-xl border border-garis bg-white p-5 sm:p-6;
+    }
+
+    .lencana {
+        @apply inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold whitespace-nowrap;
+    }
+
+    .lencana-daun {
+        @apply bg-daun-100 text-daun-900;
+    }
+
+    .lencana-padi {
+        @apply bg-padi-100 text-padi-900;
+    }
+
+    .lencana-bata {
+        @apply bg-bata-50 text-bata-800;
+    }
+
+    .tautan {
+        @apply font-semibold text-daun-700 underline underline-offset-4 hover:text-daun-900;
+    }
+}
